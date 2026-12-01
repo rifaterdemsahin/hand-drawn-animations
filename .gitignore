@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+.venv/
+comic-story-shorts-skill/clips/
+comic-story-shorts-skill/audio/
+comic-story-shorts-skill/out/_*
