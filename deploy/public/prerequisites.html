@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerequisites — what you bring to a Hand-Drawn Short</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script src="nav.js"></script>
+<header>
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <h1>Prerequisites: <span>what's expected from you</span></h1>
+      <p>A Short needs four inputs: a <b>story</b>, <b>images</b>, <b>audio</b> and <b>infra</b>. Each one is marked: <span class="tag req">YOU PROVIDE</span> means it's on you, <span class="tag auto">AUTOMATIC</span> means the pipeline makes it, and <span class="tag opt">OPTIONAL</span> means a paid upgrade.</p>
+      <div class="stats"><b>~30 min of your time per Short</b><b>$0 on the free path</b><b>~$4 for full Seedance animation</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>1 · Story <span class="tag req">YOU PROVIDE</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>What to write</h3>
+      <ul>
+        <li><b>4–14 beats.</b> Each beat is one line of narration, about 10–15 words or 3–5.5 seconds spoken.</li>
+        <li><b>Beat 1 is the hook:</b> one bold claim in under 5 seconds.</li>
+        <li><b>The middle beats</b> carry the conflict and the twist.</li>
+        <li><b>The last beat is the thesis:</b> the one sentence people should remember.</li>
+        <li>For true stories, <b>check every date and number against two sources</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where it goes</h3>
+      <p>Put each line in the <code>"text"</code> field of its beat in <code>productions/&lt;name&gt;/story_shots.json</code>. The voiceover script is built from these lines automatically, so you write the story in one place only.</p>
+<pre>{ "id": "S02", "text": "Every merchant in Boston laughed him off the dock.",
+  "panel_crop": [1010, 30, 1340, 380], "motion": "laugh" }</pre>
+    </div>
+  </div>
+
+  <h2>2 · Images <span class="tag req">YOU PROVIDE</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>A. Master Character Sheet (required, 1 image)</h3>
+      <ul>
+        <li>A 16:9 or 4:3 PNG with 4–6 poses on a plain parchment background: hero front, hero holding the prop, hero shocked, hero full body, plus 1–2 supporting characters.</li>
+        <li>Flat 2D monoline ink with no 3D shading, using the same colours as every other image.</li>
+        <li>Make it with any image generator using <code>prompts/master-sheet.md</code>, or draw it yourself.</li>
+        <li>Save it as <code>productions/&lt;name&gt;/refs/char_style_sheet.png</code>.</li>
+      </ul>
+      <img src="media/char_style_sheet.jpg" alt="example sheet" style="max-width:100%;border:3px solid var(--ink)">
+    </div>
+    <div class="card">
+      <h3>B. Pose crops (required, numbers only)</h3>
+      <p>For each beat, give the pixel box of a pose on the sheet as <code>"panel_crop": [x0, y0, x1, y1]</code>. To find the numbers on a Mac, open the sheet in <b>Preview → Tools → Rectangular Selection</b>, drag around the pose, and read the size and position in <b>Show Inspector</b>.</p>
+      <h3>C. Full-frame keyframes (optional, recommended for the hook)</h3>
+      <ul>
+        <li>1080×1920 PNGs in <code>keyframes/</code>, referenced by <code>"start_image"</code> and <code>"end_image"</code>.</li>
+        <li>Keep the <b>lower third (y 1380–1650) clear</b> for the captions.</li>
+        <li>Use a start + end pair only when both show the <b>same place</b>, such as a pullback or a reveal. Never use a pair to whip-pan between characters.</li>
+        <li>Write the prompts with <code>prompts/keyframes.md</code>, attaching the sheet as a reference.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3 · Audio <span class="tag auto">AUTOMATIC</span> <span class="tag opt">OPTIONAL UPGRADE</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Made for you, free</h3>
+      <ul>
+        <li><b>Voiceover:</b> <code>edge-tts</code> with the en-US-AndrewNeural voice and word-level timings that drive the captions. It needs an internet connection; without one, the macOS <code>say</code> voice is used.</li>
+        <li><b>Music:</b> a procedural ambient bed at −37.5 LUFS, which dips before the thesis line.</li>
+        <li><b>Sound effects:</b> a soft tick on each cut.</li>
+        <li><b>Master:</b> two-pass linear loudness to −14 LUFS / −1.5 dBTP, the level YouTube expects.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Your only audio decisions</h3>
+      <ul>
+        <li><b>Voice:</b> pass <code>--voice en-GB-RyanNeural</code> (or any other edge-tts voice) to <code>src/tts_free.py</code>.</li>
+        <li><b>Premium voice:</b> <code>export ELEVENLABS_API_KEY=…</code>. After that, <code>make_video.sh</code> uses ElevenLabs automatically.</li>
+        <li><b>Your own music:</b> not wired in yet. Replace <code>synth_ambient_bed</code> in <code>src/assemble.py</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4 · Infra <span class="tag req">ONE-TIME SETUP</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Required (free)</h3>
+<pre>brew install python ffmpeg
+git clone git@github.com:rifaterdemsahin/hand-drawn-animations.git
+cd hand-drawn-animations
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+./scripts/check_prereqs.sh</pre>
+      <p><code>check_prereqs.sh</code> prints ✅ or ❌ for each item, with the command that fixes it.</p>
+    </div>
+    <div class="card">
+      <h3>Optional</h3>
+      <ul>
+        <li><span class="tag opt">PAID</span> <b>Real AI animation:</b> <code>npm i -g @higgsfield/cli && higgsfield auth login</code>, then run <code>make_video.sh &lt;name&gt; --paid</code>. Seedance 2.0 Mini costs about 1 credit per second, roughly 4–5 credits per beat.</li>
+        <li><span class="tag opt">PAID</span> <b>ElevenLabs voice</b> (see Audio above).</li>
+        <li><b>Publishing:</b> <code>brew install flyctl && fly auth login</code> to redeploy this site. Your Fly org is using 155 of its 160 machines.</li>
+        <li><b>Hardware:</b> any Apple-silicon Mac. A 15-second Short renders in about 1–2 minutes on the free path.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Checklist before you press render</h2>
+  <div class="card">
+    <ul class="check">
+      <li><code>./scripts/check_prereqs.sh</code> shows no ❌ under "Required".</li>
+      <li>The story has 4–14 beats, each 10–15 words, with a hook first and the thesis last.</li>
+      <li><code>refs/char_style_sheet.png</code> is your own sheet, not the sample.</li>
+      <li>Every beat has either a <code>panel_crop</code> or a <code>start_image</code>, and a <code>motion</code> preset.</li>
+      <li>Keyframes are 1080×1920 with the caption band left clear.</li>
+      <li>Facts are checked against two sources.</li>
+    </ul>
+    <p>Next, see <a href="template.html">Use as Template</a> for the step-by-step delivery flow.</p>
+  </div>
+</main>
+<footer>comic-story-shorts-skill · hand-drawn-animations</footer>
+</body>
+</html>

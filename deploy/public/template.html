@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use as Template — deliver your own Hand-Drawn Short</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script src="nav.js"></script>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Use this project as a <span>template</span></h1>
+      <p>You run three commands and fill in one JSON file, and you get a 1080×1920, 24 fps comic Short with voiceover, word-synced captions and mastered audio. The video on the right is exactly what the template renders out of the box, using its placeholder lines and the sample art.</p>
+<pre>./scripts/new_production.sh my-story
+# edit productions/my-story/story_shots.json + swap art
+./scripts/make_video.sh my-story</pre>
+      <div class="stats"><b>~2 min render</b><b>$0 default</b><b>--paid for Seedance</b></div>
+    </div>
+    <video src="media/template-demo.mp4" controls playsinline></video>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Delivery flow</h2>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Get the template</h3>
+<pre>git clone git@github.com:rifaterdemsahin/hand-drawn-animations.git my-shorts
+cd my-shorts
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+./scripts/check_prereqs.sh</pre>
+    <p>You can also click <b>"Use this template"</b> on GitHub once the repo is marked as a template (repo Settings → Template repository).</p>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Scaffold a production</h3>
+<pre>./scripts/new_production.sh my-story</pre>
+    <p>This creates <code>comic-story-shorts-skill/productions/my-story/</code>:</p>
+<pre>my-story/
+├── story_shots.json      ← your story + one visual per beat
+├── refs/char_style_sheet.png   ← sample sheet (replace)
+├── keyframes/s01_start.png, s01_end.png  ← sample hook (replace)
+└── README.md</pre>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Fill in the manifest</h3>
+    <p>Each beat is one JSON object. Change <code>text</code>, choose the visual, and choose a motion preset:</p>
+    <table>
+      <tr><th>Field</th><th>What it does</th></tr>
+      <tr><td><code>text</code></td><td>The narration for the beat. The voiceover and captions are built from these lines, in order.</td></tr>
+      <tr><td><code>panel_crop</code></td><td><code>[x0,y0,x1,y1]</code> box of a pose on your character sheet, shown as an ink-bordered comic panel.</td></tr>
+      <tr><td><code>start_image</code> / <code>end_image</code></td><td>Full-frame 1080×1920 keyframes. With both set, the start dissolves into a pullback on the end frame.</td></tr>
+      <tr><td><code>focus</code></td><td><code>[x,y]</code> point on the end frame where the pullback starts.</td></tr>
+      <tr><td><code>motion</code></td><td><code>pushin</code> (thesis), <code>pullback</code> (reveal), <code>laugh</code>, <code>shock</code>, <code>bob</code>, <code>drift</code></td></tr>
+      <tr><td><code>caption_y</code></td><td>The default 1510 works for most beats. Use 1650 if a prop's lettering sits in the caption band.</td></tr>
+      <tr><td><code>palette</code></td><td>Background RGB for the panel beats: <code>bg</code>, <code>bg_lines</code> and <code>beam</code>.</td></tr>
+    </table>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Render</h3>
+<pre>./scripts/make_video.sh my-story          # $0 animatic
+./scripts/make_video.sh my-story --paid   # Seedance 2.0 Mini via Higgsfield (~1 cr/s)</pre>
+    <p>The script runs the skill's five layers in order:</p>
+    <ol>
+      <li><b>Layer 1:</b> builds <code>script.txt</code> from the manifest.</li>
+      <li><b>Layers 3 and 4:</b> renders the clips with <code>src/zero_cost_animatic.py</code>, or <code>src/animate_clips.py</code> with <code>--paid</code>.</li>
+      <li><b>The QA gate:</b> <code>src/check_strips.py</code> writes 4 fps strips to <code>clips/sheets/</code> and flags frozen tails or duplicate frames.</li>
+      <li><b>Layer 5:</b> generates the voiceover with <code>tts_free.py</code> (or ElevenLabs if the key is set), then <code>assemble.py</code> builds the final video.</li>
+    </ol>
+    <div class="note">The result is <code>productions/my-story/out/my-story.mp4</code>, plus <code>contact_sheet.jpg</code>, a 1 fps overview of the whole video.</div>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div>
+    <h3>Review: the skill's quality bar</h3>
+    <ul class="check">
+      <li>Every line of <code>check_strips.py</code> output says <b>[OK]</b>. Fix any <code>WARN_TAIL</code> by trimming <code>src_end</code> to the suggested <code>rec_end</code>.</li>
+      <li>Open <code>clips/sheets/*_4fps.jpg</code> and look for stray shapes, warped text or cloned characters.</li>
+      <li>In the contact sheet, every caption should be readable and stay inside its own shot.</li>
+      <li>Play the video once with sound: the voice should be clear and the music low.</li>
+    </ul>
+  </div></div>
+
+  <div class="step"><div class="num">6</div><div>
+    <h3>Deliver: commit, push, publish</h3>
+<pre>git add comic-story-shorts-skill/productions/my-story
+git commit -m "Short: my-story" && git push
+# put it on the site
+cp comic-story-shorts-skill/productions/my-story/out/my-story.mp4 deploy/public/media/
+cd deploy && fly deploy --ha=false</pre>
+    <p>Upload the MP4 to YouTube Shorts, TikTok or Reels as it is. It's already 9:16, 24 fps, BT.709 and −14 LUFS.</p>
+  </div></div>
+
+  <h2>Delivered with this template</h2>
+  <div class="grid2">
+    <div class="card"><h3>The Ice King: hook cut</h3><p>5 beats, 16 s. It uses the real FLF hook keyframes plus four poses from the sheet.</p><a href="index.html">See how it was made →</a></div>
+    <div class="card"><h3>Template demo</h3><p>4 beats, 12.8 s. This is the unedited <code>_template</code> output, a smoke test that your setup works.</p><a href="media/template-demo.mp4">Play →</a></div>
+  </div>
+</main>
+<footer>comic-story-shorts-skill · hand-drawn-animations</footer>
+</body>
+</html>

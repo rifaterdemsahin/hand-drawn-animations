@@ -1,0 +1,36 @@
+{
+  "_help": "Edit me. One object per beat. 'text' = the narration for that beat (the voiceover script is built from these, in order). Visual per beat: EITHER 'panel_crop' [x0,y0,x1,y1] = a pose cut from refs/char_style_sheet.png, OR 'start_image' (+ optional 'end_image') = your own 1080x1920 keyframes in keyframes/. motion: pushin | pullback | laugh | shock | bob | drift.",
+  "title": "My Comic Short",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "char_style_sheet": "refs/char_style_sheet.png",
+  "palette": { "bg": [46, 86, 166], "bg_lines": [34, 62, 128], "beam": [244, 140, 138] },
+  "shots": [
+    {
+      "id": "S01", "clip": "s01.mp4", "duration": 6, "mode": "flf",
+      "start_image": "keyframes/s01_start.png", "end_image": "keyframes/s01_end.png",
+      "focus": [545, 870], "motion": "pullback",
+      "src_start": 0, "src_end": 144, "caption_y": 1510,
+      "text": "Hook line. One bold claim the viewer cannot scroll past."
+    },
+    {
+      "id": "S02", "clip": "s02.mp4", "duration": 6, "mode": "i2v",
+      "panel_crop": [1010, 30, 1340, 380], "motion": "laugh",
+      "src_start": 0, "src_end": 144, "caption_y": 1510,
+      "text": "Conflict line. Everyone said it would never work."
+    },
+    {
+      "id": "S03", "clip": "s03.mp4", "duration": 6, "mode": "i2v",
+      "panel_crop": [375, 405, 655, 710], "motion": "shock",
+      "src_start": 0, "src_end": 144, "caption_y": 1510,
+      "text": "Twist line. And at first, they were right."
+    },
+    {
+      "id": "S04", "clip": "s04.mp4", "duration": 6, "mode": "i2v",
+      "panel_crop": [332, 28, 660, 392], "motion": "pushin",
+      "src_start": 0, "src_end": 144, "caption_y": 1510,
+      "text": "Thesis line. The one sentence you want them to remember."
+    }
+  ]
+}
