@@ -1,0 +1,32 @@
+{
+  "title": "The Ice King — $0 Hook Cut",
+  "fps": 24, "width": 1080, "height": 1920,
+  "char_style_sheet": "example/refs/char_style_sheet.png",
+  "shots": [
+    {"id": "S01", "clip": "s01.mp4", "duration": 6, "mode": "flf",
+     "start_image": "example/keyframes/s01_start.png", "end_image": "example/keyframes/s01_end.png",
+     "src_start": 0, "src_end": 144, "caption_y": 1510,
+     "text": "He sawed frozen pond water into giant blocks, and loaded a ship bound for the tropics.",
+     "motion": "smirk push-in, then dissolve into a 2.4x->1.0x pullback out through the BOSTON ICE HOUSE doors"},
+    {"id": "S02", "clip": "s02.mp4", "duration": 6, "mode": "i2v",
+     "start_image": "productions/ice-king-hook/keyframes/s02_start.png",
+     "src_start": 0, "src_end": 144, "caption_y": 1510,
+     "text": "Every merchant in Boston laughed him off the dock.",
+     "motion": "laughing shake (shoulder bounce) + slow push-in"},
+    {"id": "S03", "clip": "s03.mp4", "duration": 6, "mode": "i2v",
+     "start_image": "productions/ice-king-hook/keyframes/s03_start.png",
+     "src_start": 0, "src_end": 144, "caption_y": 1510,
+     "text": "His first voyage failed.",
+     "motion": "shock snap-zoom + tremble"},
+    {"id": "S04", "clip": "s04.mp4", "duration": 6, "mode": "i2v",
+     "start_image": "productions/ice-king-hook/keyframes/s04_start.png",
+     "src_start": 0, "src_end": 144, "caption_y": 1510,
+     "text": "So he gave every bar in Havana free ice for an entire year.",
+     "motion": "glass-raise bob + gentle drift"},
+    {"id": "S05", "clip": "s05.mp4", "duration": 6, "mode": "i2v",
+     "start_image": "productions/ice-king-hook/keyframes/s05_start.png",
+     "src_start": 0, "src_end": 144, "caption_y": 1510,
+     "text": "He didn't just sell ice. He sold the habit of wanting it.",
+     "motion": "tight hero push-in, ice cube toward lens"}
+  ]
+}

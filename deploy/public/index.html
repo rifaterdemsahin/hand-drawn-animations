@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ice King — comic-story-shorts-skill render</title>
+<style>
+  :root { --cobalt:#2E56A6; --coral:#F48C8A; --gold:#F4C824; --ink:#111316; --parch:#F6EFE4; --teal:#1F7A6B; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--parch); color: var(--ink); }
+  header { background: var(--cobalt); color: #fff; padding: 48px 24px 40px; border-bottom: 8px solid var(--ink); }
+  header .wrap { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap: 40px; align-items: center; }
+  h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 12px; }
+  h1 span { color: var(--gold); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  video { width: 100%; border: 6px solid var(--ink); border-radius: 6px; background: #000; display:block; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin-top: 18px; }
+  .stats b { background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); padding: 3px 10px; border-radius: 999px; font-weight:600; font-size:.85rem; }
+  main { padding: 40px 24px 80px; }
+  h2 { font-size: 1.6rem; border-bottom: 4px solid var(--ink); padding-bottom: 6px; margin-top: 56px; }
+  .step { display:grid; grid-template-columns: 64px minmax(0,1fr); gap: 18px; margin: 28px 0; }
+  .num { width:56px; height:56px; border-radius:50%; background: var(--coral); border:4px solid var(--ink); display:grid; place-items:center; font-weight:800; font-size:1.3rem; }
+  .step h3 { margin: 6px 0 6px; }
+  code, pre { font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
+  pre { background: var(--ink); color: #e8e8e8; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+  .note { background: #fff; border-left: 6px solid var(--gold); padding: 10px 14px; margin: 12px 0; }
+  .imgs { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .imgs img { border: 3px solid var(--ink); border-radius: 4px; max-width: 100%; }
+  figure { margin: 12px 0; } figcaption { font-size: .85rem; color: #555; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; background:#fff; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+  th { background: var(--ink); color: #fff; }
+  .pass { color: var(--teal); font-weight: 700; }
+  @media (max-width: 760px) { header .wrap { grid-template-columns: 1fr; } .step { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>The <span>Ice King</span> — a hand-drawn comic Short rendered with <code>comic-story-shorts-skill</code></h1>
+      <p>A 16-second, 9:16 vertical indie-comic Short about Frederic Tudor, who sold frozen pond water to the tropics. It was made by following the skill's 5-layer pipeline from start to finish. Two layers use free local stand-ins for the paid generation steps; everything else runs the skill's own scripts.</p>
+      <div class="stats"><b>1080×1920</b><b>24.00 fps</b><b>H.264 BT.709</b><b>16.0 s</b><b>−13.88 LUFS linear</b><b>5 beats</b><b>$0 spent</b></div>
+      <p><a style="color:var(--gold)" href="media/ice-king-hook.mp4" download>Download the MP4 ↓</a></p>
+    </div>
+    <video src="media/ice-king-hook.mp4" poster="media/poster.jpg" controls playsinline></video>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>How the skill delivered it, step by step</h2>
+
+  <div class="step"><div class="num">0</div><div>
+    <h3>Install the skill</h3>
+    <p>I copied the <code>comic-story-shorts-skill</code> folder from Downloads into the <code>hand-drawn-animations</code> repo, committed it and pushed it to GitHub. I read <code>SKILL.md</code> and <code>SETUP.md</code> and followed their 5 layers in order. I installed the free dependencies (<code>edge-tts</code>, <code>pillow</code>, <code>numpy</code>, <code>ffmpeg</code>) in a project virtualenv.</p>
+  </div></div>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Layer 1: Story and beat script</h3>
+    <p>I cut the skill's bundled Frederic Tudor story down to a 5-beat, 54-word hook and wrote it to <code>productions/ice-king-hook/script.txt</code>. Each beat's narration line went into <code>story_shots.json</code>. The skill matches word timings to shots by counting the tokens in each shot's <code>text</code>, so the manifest text has to equal the script word for word.</p>
+    <table><tr><th>Shot</th><th>Narration</th><th>Mode</th></tr>
+      <tr><td>S01</td><td>He sawed frozen pond water into giant blocks, and loaded a ship bound for the tropics.</td><td>FLF (start + end keyframes)</td></tr>
+      <tr><td>S02</td><td>Every merchant in Boston laughed him off the dock.</td><td>I2V</td></tr>
+      <tr><td>S03</td><td>His first voyage failed.</td><td>I2V</td></tr>
+      <tr><td>S04</td><td>So he gave every bar in Havana free ice for an entire year.</td><td>I2V</td></tr>
+      <tr><td>S05</td><td>He didn't just sell ice. He sold the habit of wanting it.</td><td>I2V (closing thesis)</td></tr>
+    </table>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Layer 2: Master Character and Style Sheet</h3>
+    <p>I used the sheet bundled with the skill (<code>example/refs/char_style_sheet.png</code>) as the single visual anchor, the way the skill prescribes. It has the hero's smirk, the 3/4 view with the ice cube, the shock pose, the full body, the mocking merchant and the bartender.</p>
+    <figure><img src="media/char_style_sheet.jpg" alt="Master character sheet" style="border:3px solid var(--ink);max-width:100%"></figure>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Layer 3: 9:16 keyframes, at $0</h3>
+    <p>S01 uses the skill's real start and end keyframes (the smirk inside the icehouse, then the wide BOSTON ICE HOUSE exterior), which is the FLF rule. For S02–S05, <code>make_zero_cost_frames.py</code> crops each pose from the master sheet and frames it as an ink-bordered comic panel on the locked palette: cobalt <code>#2E56A6</code>, coral sunbeam <code>#F48C8A</code> and parchment <code>#F6EFE4</code>. The lower third stays clear for captions, as <code>prompts/keyframes.md</code> requires.</p>
+    <div class="imgs"><img src="media/kf_s02.jpg" width="135"><img src="media/kf_s03.jpg" width="135"><img src="media/kf_s04.jpg" width="135"><img src="media/kf_s05.jpg" width="135"></div>
+    <div class="note"><b>Substitution:</b> the skill normally generates all keyframes with an image model. No image-generation key was set up, so I made the keyframes locally from the sheet instead. Character identity stays locked because every pixel comes from the one master sheet.</div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Layer 4: Animation, then the mandatory 4 fps strip and stillness audit</h3>
+    <p>The skill's <code>src/animate_clips.py</code> calls Seedance 2.0 Mini through the Higgsfield CLI at about 1 credit/sec. That CLI wasn't installed and wasn't signed in, so I didn't spend any paid credits. The free stand-in renders each 6 s, 24 fps clip locally with acting cues taken from the manifest: an S01 push-in that dissolves into a 2.4× → 1.0× pullback out through the doors, a laugh bounce, a shock snap-zoom with tremble, a glass-raise bob, and a hero push-in with an ice glint. It also adds hand-drawn line boil on twos.</p>
+    <p>Then I ran the skill's own QA gate, <code>python3 src/check_strips.py</code>. <b>It caught a real defect on the first pass:</b></p>
+    <pre>s01 : 144f | dup=13.3% | tail_still=18f | rec_end=125 [WARN_TAIL]</pre>
+    <p>The S01 pullback eased to a stop 0.75 s early, which left a frozen tail. I changed the curve so the camera keeps moving through the last frame. The 4 fps strip also showed a stray wedge from a neighboring pose and a misplaced glint on S05, so I fixed the crop and the glint and re-audited:</p>
+    <pre>s01 : dup= 0.0% | tail_still= 0f  [OK]
+s02 : dup= 1.4% | tail_still= 0f  [OK]
+s03 : dup= 0.7% | tail_still= 0f  [OK]
+s04 : dup= 3.5% | tail_still= 0f  [OK]
+s05 : dup= 4.9% | tail_still= 1f  [OK]</pre>
+    <figure><img src="media/s01_4fps.jpg" alt="S01 4fps strip" style="max-width:100%;border:3px solid var(--ink)"><figcaption>S01 4 fps QA strip: the smirk dissolves into the BOSTON ICE HOUSE pullback, with motion all the way to the last frame.</figcaption></figure>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div>
+    <h3>Layer 5: Voiceover and native 24 fps assembly</h3>
+<pre>python3 src/tts_free.py  --script productions/ice-king-hook/script.txt
+# VO READY (edge-tts): dur=15.70s | words=54
+python3 src/assemble.py  --manifest productions/ice-king-hook/story_shots.json \
+                         --out productions/ice-king-hook/out/ice-king-hook.mp4
+# DONE: 8.24 MB, 16.00s, -13.88 LUFS linear</pre>
+    <p>These steps are the skill's own code, unchanged:</p>
+    <ul>
+      <li><b>Voice:</b> free <code>edge-tts</code> (en-US-AndrewNeural, +6%) with word-boundary timestamps.</li>
+      <li><b>Cuts:</b> each shot's length comes from the spoken word timings, and clips are sliced at native 1.00× 24 fps with no stretch stutter.</li>
+      <li><b>Captions:</b> Montserrat at weight 850, <code>#F4C824</code> gold with a 7 px black outline, at y=1510. Each caption is hard-clamped inside its own shot, so none crosses a cut, and the skill asserts this.</li>
+      <li><b>Audio:</b> a procedural pentatonic ambient bed at −37.5 LUFS with a −30 dB dip before the thesis line, Foley ticks on each cut, and a two-pass <i>linear</i> loudnorm to −14 LUFS / −1.5 dBTP.</li>
+    </ul>
+    <figure><img src="media/contact_sheet.jpg" alt="Final render 1fps contact sheet" style="max-width:100%;border:3px solid var(--ink)"><figcaption>The final render sampled at 1 fps: word-synced gold captions and 5 beats.</figcaption></figure>
+  </div></div>
+
+  <div class="step"><div class="num">6</div><div>
+    <h3>Deploy</h3>
+    <p>This page and the MP4 are served by a small nginx container on Fly.io (<code>deploy/</code> in the repo). To upgrade to the full paid pipeline: install <code>@higgsfield/cli</code>, sign in, generate real keyframes with <code>prompts/keyframes.md</code>, and run <code>python3 src/animate_clips.py</code> in place of the stand-in. Layers 1, 2 and 5 stay exactly as they are.</p>
+  </div></div>
+</main>
+</body>
+</html>
